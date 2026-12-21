@@ -240,3 +240,5 @@ nav a:is(:hover,:focus-visible)::after {transform:scaleX(1)}
   .track,.yumi{animation:none}
   *{transition:none!important}
 }
+
+@media (min-width:881px){.hero .copy{width:100%}.hero .copy p{max-width:48%;text-wrap:balance}}
