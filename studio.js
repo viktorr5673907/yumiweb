@@ -137,16 +137,10 @@ find('[data-plan]').onclick = () => {
   estimate();
 };
 estimate();
-let lastTemplate = '';
 document.querySelectorAll('[data-contact]').forEach(button => {
   button.onclick = () => {
-    const template = estimate();
-    if (!brief.value || brief.value.startsWith(lastTemplate)) {
-      brief.value = template + brief.value.slice(lastTemplate.length);
-    }
-    lastTemplate = template;
-    updateMail();
-    contact.showModal();
+    const params = new URLSearchParams({plan: find('[name=plan]:checked').value, support: support.checked ? '1' : '0'});
+    location.assign('https://yumiweb-selez-viktor-rs70.onreza.app/#request?' + params);
   };
 });
 document.querySelectorAll('dialog').forEach(dialog => {
